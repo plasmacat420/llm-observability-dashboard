@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: llm-observability-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -e "."
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: CORS_ORIGINS
+        value: '["https://plasmacat420.github.io"]'
+      - key: DB_PATH
+        value: /app/data/llm_obs.db
+    healthCheckPath: /health
+    disk:
+      name: llm-obs-data
+      mountPath: /app/data
+      sizeGB: 1
