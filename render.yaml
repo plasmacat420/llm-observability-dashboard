@@ -1,15 +1,13 @@
 services:
   - type: web
-    name: llm-observability-api
-    runtime: python
-    rootDir: backend
-    buildCommand: pip install -e "."
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    name: llm-observability-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile
     envVars:
-      - key: CORS_ORIGINS
-        value: '["https://plasmacat420.github.io"]'
       - key: DB_PATH
         value: /app/data/llm_obs.db
+      - key: CORS_ORIGINS
+        value: '["https://plasmacat420.github.io","http://localhost:5173"]'
     healthCheckPath: /health
     disk:
       name: llm-obs-data
